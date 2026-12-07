@@ -10,12 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Bump InvokeAI to version v7.0.0.
 - Bump torch to 2.7.1 and xformers to 0.0.31.post1 for A1111, Kohya_ss,
-  ComfyUI and InvokeAI. torch 2.7.1 is only published for CUDA 12.6, so the
-  torch wheels now come from the cu126 index; they bundle their own CUDA
-  runtime and run on the cu124 base image.
-- Bump the base image to `cu124-py312-1.10.1.post8`, moving the image from
-  Python 3.11 to Python 3.12. InvokeAI 7.0.0 requires Python >=3.12, and no
-  Python 3.11 wheel is published for it.
+  ComfyUI and InvokeAI.
+- Bump the base image to `cu128-py312-1.10.1.post9`, moving the image from
+  Python 3.11 to Python 3.12 and from CUDA 12.4 to CUDA 12.8. InvokeAI 7.0.0
+  requires Python >=3.12, and torch 2.7.1 is published for CUDA 12.6 and newer
+  but not 12.4, so the CUDA version moves with the torch bump instead of
+  installing cu126 wheels on a cu124 image.
 - Bump TensorFlow and TensorBoard to 2.16.2 in the Kohya_ss and TensorBoard
   venvs, the first release with Python 3.12 wheels.
 - Install a current setuptools into the Kohya_ss and InvokeAI venvs. Ubuntu's

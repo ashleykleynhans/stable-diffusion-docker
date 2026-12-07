@@ -25,12 +25,11 @@ pip3 install --upgrade --no-cache-dir "setuptools>=69" wheel
 #   AttributeError: xformers.ops.memory_efficient_attention ... because mslk
 #   could not be imported: No module named 'mslk'
 #
-# Torch/xformers come from PyPI rather than ${INDEX_URL}: PyPI's linux torch
-# 2.7.1 wheel is the CUDA 12.6 build, which bundles its own CUDA runtime and
-# runs on the cu124 image, and xformers 0.0.31.post1 is the matching release
-# for that torch version.
-pip3 install --no-cache-dir torch==${INVOKEAI_TORCH_VERSION} torchvision torchaudio==${INVOKEAI_TORCH_VERSION}
-pip3 install --no-cache-dir xformers==${INVOKEAI_XFORMERS_VERSION}
+# Torch/xformers are pinned together here, both from ${INDEX_URL}, because
+# xformers is tightly coupled to a specific torch release. 0.0.31.post1 is the
+# matching xformers release for torch 2.7.1.
+pip3 install --no-cache-dir --index-url ${INDEX_URL} torch==${INVOKEAI_TORCH_VERSION} torchvision torchaudio==${INVOKEAI_TORCH_VERSION}
+pip3 install --no-cache-dir --index-url ${INDEX_URL} xformers==${INVOKEAI_XFORMERS_VERSION}
 
 # Install InvokeAI
 pip3 install InvokeAI[xformers]==${INVOKEAI_VERSION} --use-pep517

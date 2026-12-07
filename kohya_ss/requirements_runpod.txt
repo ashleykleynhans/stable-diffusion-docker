@@ -1,5 +1,5 @@
-torch==2.7.1+cu126
-torchvision==0.22.1+cu126
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
 xformers==0.0.31.post1
 
 bitsandbytes==0.45.5
