@@ -22,14 +22,14 @@ pip install setuptools --upgrade
 
 # Patch comfy-kitchen's custom-op annotations so they work with torch < 2.7.
 # comfy-kitchen 0.2.28+ (pinned by ComfyUI) uses builtin list[int]/
-# list[bool] annotations, which torch 2.6.0 (used by the cu124 images) cannot
+# list[bool] annotations, which torch 2.6.0 cannot
 # infer (ValueError: Parameter ... has unsupported type list[int]). Initially
 # only na.py's na3d op was affected (v0.31.0), but 0.2.33 (ComfyUI v0.35.0)
 # adds sol_attn with sink_blocks/sink_q: list[int] which hits the same
 # failure. Patch every .py under comfy_kitchen that uses list[int]/list[bool]
 # to use typing.List instead, keeping the package version unchanged so
-# ComfyUI's version-compatibility check stays happy. torch >= 2.7 (the cu128
-# images) handles builtin generics natively and is left unpatched.
+# ComfyUI's version-compatibility check stays happy. torch >= 2.7 handles
+# builtin generics natively and is left unpatched.
 TORCH_MAJOR_MINOR="${COMFYUI_TORCH_VERSION%+*}"
 TORCH_MINOR="${TORCH_MAJOR_MINOR#*.}"
 if [ "${TORCH_MAJOR_MINOR%%.*}" -lt 2 ] || { [ "${TORCH_MAJOR_MINOR%%.*}" -eq 2 ] && [ "${TORCH_MINOR%%.*}" -lt 7 ]; }; then

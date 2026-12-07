@@ -18,8 +18,8 @@ Now with SDXL support.
 * Ubuntu 22.04 LTS
 * CUDA 12.4
 * Python 3.12.13
-* Torch 2.6.0
-* xformers 0.0.29.post3
+* Torch 2.7.1
+* xformers 0.0.31.post1
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
 * [Automatic1111 Stable Diffusion Web UI](
