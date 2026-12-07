@@ -23,11 +23,11 @@ variable "BASE_IMAGE_REPOSITORY" {
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "cu124-py311-1.10.1.post8"
+    default = "cu124-py312-1.10.1.post8"
 }
 
 variable "PYTHON_VERSION" {
-    default = "3.11"
+    default = "3.12"
 }
 
 target "default" {

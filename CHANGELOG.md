@@ -8,7 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Updated
 
-- Bump InvokeAI to version v7.0.0
+- Bump InvokeAI to version v7.0.0.
+- Bump the base image to `cu124-py312-1.10.1.post8`, moving the image from
+  Python 3.11 to Python 3.12. InvokeAI 7.0.0 requires Python >=3.12, and no
+  Python 3.11 wheel is published for it.
+- Bump TensorFlow and TensorBoard to 2.16.2 in the Kohya_ss and TensorBoard
+  venvs, the first release with Python 3.12 wheels.
 
 ## [8.12.18] - 2026-12-02
 

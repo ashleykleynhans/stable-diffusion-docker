@@ -3,8 +3,9 @@ torchvision==0.21.0+cu124
 xformers==0.0.29.post3
 
 bitsandbytes==0.45.5
-tensorboard==2.15.2
-tensorflow==2.15.0.post1
+tensorboard==2.16.2
+# TensorFlow 2.15 has no Python 3.12 wheels, 2.16 is the first release that does
+tensorflow==2.16.2
 wheel
 tensorrt
 onnxruntime-gpu==1.19.2
