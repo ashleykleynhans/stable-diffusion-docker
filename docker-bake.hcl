@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.13.0"
+    default = "8.13.1"
 }
 
 variable "CU_VERSION" {

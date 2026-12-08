@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.13.1] - 2026-12-08
+
+### Fixed
+
+- Kohya_ss: install the tkinter package for the running Python version. The
+  base image only ships tkinter for the distro Python, so on Python 3.12 the
+  GUI failed at startup with `ImportError: Unable to find tkinter package`
+  (and a misleading follow-on `ModuleNotFoundError: No module named
+  'global_state'`) when easygui imported tkinter.
+- Pin setuptools below 82.0.0 in the Kohya_ss and TensorBoard venvs.
+  Setuptools 82.0.0 removed `pkg_resources`, which TensorBoard 2.16.2 still
+  imports, so TensorBoard exited with `ModuleNotFoundError: No module named
+  'pkg_resources'`.
+
 ## [8.13.0] - 2026-12-07
 
 ### Updated
