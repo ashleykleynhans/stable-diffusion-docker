@@ -3,7 +3,7 @@ accelerate>=1.7.0
 aiofiles==23.2.1
 altair==4.2.2
 dadaptation==3.2
-diffusers[torch]==0.32.2
+diffusers[torch]==0.38.0
 easygui==0.98.3
 einops==0.7.0
 fairscale==0.4.13
