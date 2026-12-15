@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.15.0] - 2026-12-15
+
+### Updated
+
+- Build on the Python 3.12 A1111 base image
+  `ghcr.io/ashleykleynhans/a1111:cu128-py312-1.10.1.post11` with torch 2.11.0.
+- Bump torch to 2.11.0 and xformers to 0.0.35 for ComfyUI and InvokeAI so that
+  every app uses the same versions as Kohya_ss.
+
 ## [8.14.0] - 2026-12-15
 
 ### Updated

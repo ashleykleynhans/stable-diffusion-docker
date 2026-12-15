@@ -22,9 +22,8 @@ git checkout ${KOHYA_VERSION}
 git submodule update --init --recursive
 
 # Kohya_ss v27 or later installs its dependencies with uv. Keep them in a
-# Python 3.11 venv so the torch 2.11 and xformers 0.0.35 that Kohya_ss needs do
-# not clash with the torch 2.7.1 that A1111, ComfyUI and InvokeAI share.
-# Kohya_ss only publishes torch wheels for CUDA 12.8.
+# Python 3.11 venv because Kohya_ss only supports Python 3.11 and pins its own
+# dependency set in uv.lock. Kohya_ss only publishes torch wheels for CUDA 12.8.
 export UV_PROJECT_ENVIRONMENT=/venvs/kohya_ss
 export VIRTUAL_ENV=/venvs/kohya_ss
 export UV_LINK_MODE=copy

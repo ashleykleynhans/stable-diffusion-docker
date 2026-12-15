@@ -1,5 +1,5 @@
 # Stage 1: Base Image
-ARG BASE_IMAGE=ashleykza/a1111:cu128-py312-1.10.1.post9
+ARG BASE_IMAGE=ghcr.io/ashleykleynhans/a1111:cu128-py312-1.10.1.post11
 FROM ${BASE_IMAGE} AS base
 
 ARG INDEX_URL

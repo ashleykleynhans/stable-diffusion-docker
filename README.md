@@ -17,9 +17,9 @@ Now with SDXL support.
 
 * Ubuntu 22.04 LTS
 * CUDA 12.8
-* Python 3.12.13 (Kohya_ss: 3.11)
-* Torch 2.7.1 (Kohya_ss: 2.11.0)
-* xformers 0.0.31.post1 (Kohya_ss: 0.0.35)
+* Python 3.12.16 (Kohya_ss: 3.11)
+* Torch 2.11.0
+* xformers 0.0.35 (ComfyUI, InvokeAI and Kohya_ss)
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
 * [Automatic1111 Stable Diffusion Web UI](
@@ -52,12 +52,15 @@ Now with SDXL support.
 * [CivitAI Downloader](https://github.com/ashleykleynhans/civitai-downloader)
 
 > [!IMPORTANT]
-> Kohya_ss v27 and later run on their own Python 3.11 venv in `/venvs/kohya_ss`
-> with torch 2.11.0 and xformers 0.0.35, so they need an NVIDIA driver of R570
-> or newer. A1111, ComfyUI and InvokeAI stay on the system Python 3.12 venv with
-> torch 2.7.1. TensorFlow is no longer installed for Kohya_ss: WD14 tagging uses
-> ONNX by default, and the legacy Keras path needs a manual TensorFlow install
-> in `/venvs/kohya_ss`.
+> All apps now run on torch 2.11.0, which requires an NVIDIA driver of R570 or
+> newer. Kohya_ss v27 and later need Python 3.11, so they run in their own
+> Python 3.11 venv in `/venvs/kohya_ss` with their dependencies pinned in the
+> repo's `uv.lock`. A1111 does not install xformers on CUDA 12.8 because it has
+> no supported `memory_efficient_attention` kernels on Blackwell GPUs (compute
+> capability 12.x), so A1111 falls back to its built-in PyTorch attention.
+> TensorFlow is no longer installed for Kohya_ss: WD14 tagging uses ONNX by
+> default, and the legacy Keras path needs a manual TensorFlow install in
+> `/venvs/kohya_ss`.
 
 > [!NOTE]
 > Kohya_ss v28 opens the new GUI by default. Launch

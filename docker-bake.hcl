@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.14.0"
+    default = "8.15.0"
 }
 
 variable "CU_VERSION" {
@@ -19,11 +19,11 @@ variable "CU_VERSION" {
 }
 
 variable "BASE_IMAGE_REPOSITORY" {
-    default = "ashleykza/a1111"
+    default = "ghcr.io/ashleykleynhans/a1111"
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "cu128-py312-1.10.1.post9"
+    default = "cu128-py312-1.10.1.post11"
 }
 
 variable "PYTHON_VERSION" {
@@ -47,12 +47,12 @@ target "default" {
         KOHYA_VERSION = "v28.1.0"
 
         INVOKEAI_VERSION = "7.0.0"
-        INVOKEAI_TORCH_VERSION = "2.7.1+cu${CU_VERSION}"
-        INVOKEAI_XFORMERS_VERSION = "0.0.31.post1"
+        INVOKEAI_TORCH_VERSION = "2.11.0+cu${CU_VERSION}"
+        INVOKEAI_XFORMERS_VERSION = "0.0.35"
 
         COMFYUI_VERSION = "v0.49.0"
-        COMFYUI_TORCH_VERSION = "2.7.1+cu${CU_VERSION}"
-        COMFYUI_XFORMERS_VERSION = "0.0.31.post1"
+        COMFYUI_TORCH_VERSION = "2.11.0+cu${CU_VERSION}"
+        COMFYUI_XFORMERS_VERSION = "0.0.35"
 
         VENV_PATH = "/workspace/venvs/a1111"
     }

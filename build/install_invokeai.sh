@@ -26,8 +26,8 @@ pip3 install --upgrade --no-cache-dir "setuptools>=69" wheel
 #   could not be imported: No module named 'mslk'
 #
 # Torch/xformers are pinned together here, both from ${INDEX_URL}, because
-# xformers is tightly coupled to a specific torch release. 0.0.31.post1 is the
-# matching xformers release for torch 2.7.1.
+# xformers is tightly coupled to a specific torch release. 0.0.35 is the
+# matching xformers release for torch 2.11.0.
 pip3 install --no-cache-dir --index-url ${INDEX_URL} torch==${INVOKEAI_TORCH_VERSION} torchvision torchaudio==${INVOKEAI_TORCH_VERSION}
 pip3 install --no-cache-dir --index-url ${INDEX_URL} xformers==${INVOKEAI_XFORMERS_VERSION}
 
