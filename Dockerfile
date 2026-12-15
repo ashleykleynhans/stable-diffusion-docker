@@ -11,7 +11,6 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /uvx /bin/
 FROM base AS invokeai-install
 ARG INVOKEAI_VERSION
 ARG INVOKEAI_TORCH_VERSION
-ARG INVOKEAI_XFORMERS_VERSION
 WORKDIR /
 COPY --chmod=755 build/install_invokeai.sh ./
 RUN /install_invokeai.sh && rm /install_invokeai.sh
@@ -34,7 +33,6 @@ COPY kohya_ss/accelerate.yaml ./
 FROM kohya-install AS comfyui-install
 ARG COMFYUI_VERSION
 ARG COMFYUI_TORCH_VERSION
-ARG COMFYUI_XFORMERS_VERSION
 WORKDIR /
 COPY --chmod=755 build/install_comfyui.sh ./
 RUN /install_comfyui.sh && rm /install_comfyui.sh

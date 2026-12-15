@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.15.1] - 2026-12-15
+
+### Fixed
+
+- Do not install xformers for ComfyUI and InvokeAI on CUDA 12.8. xformers has
+  no supported `memory_efficient_attention` kernels on Blackwell GPUs
+  (compute capability 12.x), so ComfyUI and InvokeAI use their built-in
+  PyTorch attention instead, matching A1111. Kohya_ss still installs xformers
+  because its GUI defaults to xformers for CrossAttention.
+
 ## [8.15.0] - 2026-12-15
 
 ### Updated

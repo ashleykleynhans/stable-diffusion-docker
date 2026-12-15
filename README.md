@@ -19,7 +19,7 @@ Now with SDXL support.
 * CUDA 12.8
 * Python 3.12.16 (Kohya_ss: 3.11)
 * Torch 2.11.0
-* xformers 0.0.35 (ComfyUI, InvokeAI and Kohya_ss)
+* xformers 0.0.35 (Kohya_ss only)
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
 * [Automatic1111 Stable Diffusion Web UI](
@@ -55,12 +55,13 @@ Now with SDXL support.
 > All apps now run on torch 2.11.0, which requires an NVIDIA driver of R570 or
 > newer. Kohya_ss v27 and later need Python 3.11, so they run in their own
 > Python 3.11 venv in `/venvs/kohya_ss` with their dependencies pinned in the
-> repo's `uv.lock`. A1111 does not install xformers on CUDA 12.8 because it has
-> no supported `memory_efficient_attention` kernels on Blackwell GPUs (compute
-> capability 12.x), so A1111 falls back to its built-in PyTorch attention.
-> TensorFlow is no longer installed for Kohya_ss: WD14 tagging uses ONNX by
-> default, and the legacy Keras path needs a manual TensorFlow install in
-> `/venvs/kohya_ss`.
+> repo's `uv.lock`. xformers is not installed for A1111, ComfyUI or InvokeAI
+> on CUDA 12.8 because it has no supported `memory_efficient_attention`
+> kernels on Blackwell GPUs (compute capability 12.x); they use their built-in
+> PyTorch attention instead. Kohya_ss still installs xformers 0.0.35 because
+> its GUI defaults to xformers for CrossAttention. TensorFlow is no longer
+> installed for Kohya_ss: WD14 tagging uses ONNX by default, and the legacy
+> Keras path needs a manual TensorFlow install in `/venvs/kohya_ss`.
 
 > [!NOTE]
 > Kohya_ss v28 opens the new GUI by default. Launch

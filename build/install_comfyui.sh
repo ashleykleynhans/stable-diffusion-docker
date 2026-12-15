@@ -10,9 +10,11 @@ git checkout ${COMFYUI_VERSION}
 python3 -m venv --system-site-packages venv
 source venv/bin/activate
 
-# Install torch and xformers
+# Install torch. xformers is not installed on CUDA 12.8 because it has no
+# supported memory_efficient_attention kernels on Blackwell GPUs (compute
+# capability 12.x); ComfyUI uses its built-in PyTorch attention by default,
+# which matches the A1111 image.
 pip3 install --no-cache-dir torch==${COMFYUI_TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
-pip3 install --no-cache-dir xformers==${COMFYUI_XFORMERS_VERSION} --index-url ${INDEX_URL}
 
 # Install requirements
 pip3 install -r requirements.txt
@@ -80,7 +82,7 @@ cd custom_nodes/ComfyUI-Manager
 pip3 install -r requirements.txt
 pip3 cache purge
 
-# Align numpy with what scipy/xformers require (>=2.0,<2.8)
+# Align numpy with what scipy requires (>=2.0,<2.8)
 pip3 install "numpy>=2.0,<2.8"
 pip3 cache purge
 deactivate

@@ -13,25 +13,19 @@ source /venvs/invokeai/bin/activate
 # imports pkg_resources.
 pip3 install --upgrade --no-cache-dir "setuptools>=69" wheel
 
-# Install torch and xformers
+# Install torch
 #
-# These are installed explicitly rather than letting InvokeAI's dependency
-# resolver pick them. Without a pin, pip resolves xformers>=0.0.28.post1 to
-# the latest release (0.0.36), which requires torch>=2.10 and mslk. The mslk
-# package on PyPI is only an empty placeholder, so xformers installs but
-# xformers.ops.memory_efficient_attention is unavailable, breaking InvokeAI
-# at startup:
+# Torch is installed explicitly rather than letting InvokeAI's dependency
+# resolver pick it, from ${INDEX_URL} so the CUDA 12.8 build is used.
 #
-#   AttributeError: xformers.ops.memory_efficient_attention ... because mslk
-#   could not be imported: No module named 'mslk'
-#
-# Torch/xformers are pinned together here, both from ${INDEX_URL}, because
-# xformers is tightly coupled to a specific torch release. 0.0.35 is the
-# matching xformers release for torch 2.11.0.
+# xformers is deliberately not installed and InvokeAI is installed without the
+# [xformers] extra. xformers has no supported memory_efficient_attention
+# kernels on Blackwell GPUs (compute capability 12.x) on CUDA 12.8.
+# InvokeAI treats xformers as optional (is_xformers_available()) and falls
+# back to torch-sdp or sliced attention, matching the A1111 image.
 pip3 install --no-cache-dir --index-url ${INDEX_URL} torch==${INVOKEAI_TORCH_VERSION} torchvision torchaudio==${INVOKEAI_TORCH_VERSION}
-pip3 install --no-cache-dir --index-url ${INDEX_URL} xformers==${INVOKEAI_XFORMERS_VERSION}
 
 # Install InvokeAI
-pip3 install InvokeAI[xformers]==${INVOKEAI_VERSION} --use-pep517
+pip3 install InvokeAI==${INVOKEAI_VERSION} --use-pep517
 pip3 cache purge
 deactivate
