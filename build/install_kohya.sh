@@ -42,7 +42,12 @@ uv pip install --no-deps \
     triton==3.6.0 \
     onnxruntime-gpu==1.26.0
 
-uv sync --frozen --no-dev --no-install-project --no-editable
+# xformers has no supported memory_efficient_attention kernels on Blackwell
+# GPUs (compute capability 12.x) on CUDA 12.8, so skip it even though the
+# repo's cuda dependency group includes it. Kohya_ss falls back to sdpa, which
+# pre_start.sh sets as the GUI default for CrossAttention.
+uv sync --frozen --no-dev --no-install-project --no-editable \
+    --no-install-package xformers
 
 # Drop the uv cache, it is not needed at runtime
 rm -rf /root/.cache/uv

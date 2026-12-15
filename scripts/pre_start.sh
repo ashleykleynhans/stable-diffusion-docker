@@ -158,12 +158,35 @@ fi
 # Kohya_ss reads ./config.toml for its GUI defaults. Without one the Logging
 # directory is empty, so TensorBoard refuses to start from the GUI and training
 # logs miss the TensorBoard that start_tensorboard.sh runs on port 6066. Create
-# it once, and never overwrite a config the user already has.
+# it if it is missing, and never overwrite anything else the user has set.
+# xformers is not installed in this image, and the GUI's CrossAttention default
+# is xformers, so set it to sdpa when it is missing or still set to xformers.
 KOHYA_CONFIG="/workspace/kohya_ss/config.toml"
-if [[ -d /workspace/kohya_ss && ! -f "${KOHYA_CONFIG}" ]]; then
-    cat << EOF > "${KOHYA_CONFIG}"
-[folders]
-logging_dir = "/workspace/logs"
+if [[ -d /workspace/kohya_ss ]]; then
+    /venvs/kohya_ss/bin/python - "${KOHYA_CONFIG}" <<'EOF'
+import sys
+from pathlib import Path
+
+import tomlkit
+
+path = Path(sys.argv[1])
+doc = tomlkit.parse(path.read_text()) if path.exists() else tomlkit.document()
+
+folders = doc.get("folders")
+if folders is None:
+    folders = tomlkit.table()
+    doc["folders"] = folders
+if "logging_dir" not in folders:
+    folders["logging_dir"] = "/workspace/logs"
+
+advanced = doc.get("advanced")
+if advanced is None:
+    advanced = tomlkit.table()
+    doc["advanced"] = advanced
+if advanced.get("xformers") in (None, "xformers"):
+    advanced["xformers"] = "sdpa"
+
+path.write_text(tomlkit.dumps(doc))
 EOF
 fi
 

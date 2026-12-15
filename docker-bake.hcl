@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.15.1"
+    default = "8.15.2"
 }
 
 variable "CU_VERSION" {
@@ -41,8 +41,8 @@ target "default" {
         BASE_IMAGE = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}"
         INDEX_URL = "https://download.pytorch.org/whl/cu${CU_VERSION}"
 
-        # Kohya_ss v27 and later install through uv and pin torch and xformers in
-        # the repo's uv.lock, so they are no longer set here. See
+        # Kohya_ss v27 and later install through uv and pin torch in the repo's
+        # uv.lock, so torch is no longer set here. xformers is skipped in
         # build/install_kohya.sh.
         KOHYA_VERSION = "v28.1.0"
 
