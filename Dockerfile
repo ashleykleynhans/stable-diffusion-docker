@@ -4,6 +4,9 @@ FROM ${BASE_IMAGE} AS base
 
 ARG INDEX_URL
 
+# Install uv, which is the only supported Kohya_ss install path since v27
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /uvx /bin/
+
 # Stage 2: InvokeAI Installation
 FROM base AS invokeai-install
 ARG INVOKEAI_VERSION
@@ -19,10 +22,7 @@ COPY invokeai/invokeai.yaml /InvokeAI/
 # Stage 3: Kohya_ss Installation
 FROM invokeai-install AS kohya-install
 ARG KOHYA_VERSION
-ARG KOHYA_TORCH_VERSION
-ARG KOHYA_XFORMERS_VERSION
 WORKDIR /
-COPY kohya_ss/requirements* ./
 COPY --chmod=755 build/install_kohya.sh ./
 RUN /install_kohya.sh && rm /install_kohya.sh
 COPY --chmod=755 kohya_ss/gui.sh ./kohya_ss/gui.sh
@@ -67,6 +67,12 @@ ENV TEMPLATE_VERSION=${RELEASE}
 # Set the main venv path
 ARG VENV_PATH
 ENV VENV_PATH=${VENV_PATH}
+
+# Kohya_ss v27.1.0 and later bind the GUI's own TensorBoard to its --listen
+# address. Keep that one on localhost; the image's TensorBoard on port 6066 is
+# the one exposed through the RunPod proxy. This is set on the image so that it
+# also applies when the Application Manager starts Kohya_ss.
+ENV TENSORBOARD_HOST=127.0.0.1
 
 # Copy the scripts
 WORKDIR /

@@ -1,42 +1,49 @@
 #!/usr/bin/env bash
 set -e
 
-# easygui, imported by the Kohya_ss GUI at startup, needs tkinter. The base
-# image installs python3-tk for the distro Python only, so Python 3.12 from
-# deadsnakes has no tkinter. Install the tk package for the running Python.
-PYTHON_VERSION=$(python3 -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
+# Kohya_ss v27 and later require Python 3.11 (the repo pins >=3.11,<3.12) and are
+# installed with uv from the pyproject.toml and uv.lock in the repo. The base
+# image runs Python 3.12 for A1111, so install 3.11 alongside it and build the
+# Kohya_ss venv from that interpreter. easygui, imported by the GUI at startup,
+# needs tkinter, which is a separate package for each Python version.
+PYTHON_VERSION="3.11"
 apt-get update
-apt-get install -y --no-install-recommends "python${PYTHON_VERSION}-tk"
+apt-get install -y --no-install-recommends \
+    "python${PYTHON_VERSION}" \
+    "python${PYTHON_VERSION}-venv" \
+    "python${PYTHON_VERSION}-dev" \
+    "python${PYTHON_VERSION}-tk"
 rm -rf /var/lib/apt/lists/*
 
 # Clone the repo, checkout the version and the submodule
 git clone https://github.com/bmaltais/kohya_ss.git /kohya_ss
 cd /kohya_ss
 git checkout ${KOHYA_VERSION}
-mv /requirements* /kohya_ss/
 git submodule update --init --recursive
 
-# Create and source the venv
+# Kohya_ss v27 or later installs its dependencies with uv. Keep them in a
+# Python 3.11 venv so the torch 2.11 and xformers 0.0.35 that Kohya_ss needs do
+# not clash with the torch 2.7.1 that A1111, ComfyUI and InvokeAI share.
+# Kohya_ss only publishes torch wheels for CUDA 12.8.
+export UV_PROJECT_ENVIRONMENT=/venvs/kohya_ss
+export VIRTUAL_ENV=/venvs/kohya_ss
+export UV_LINK_MODE=copy
+export UV_PYTHON_DOWNLOADS=0
+export UV_INDEX="https://download.pytorch.org/whl/cu128"
+
 mkdir -p /venvs
-python3 -m venv --system-site-packages /venvs/kohya_ss
-source /venvs/kohya_ss/bin/activate
+uv venv --python "${PYTHON_VERSION}" /venvs/kohya_ss
 
-# Python 3.12 removed distutils and the system setuptools (59.6.0) predates
-# 3.12 support, so it cannot be imported there. sd-scripts is installed with
-# `-e`, which pip builds through the legacy setup.py path with build isolation
-# disabled, so install setuptools into the venv first. Pin below 82.0.0
-# because TensorBoard 2.16.2 still imports pkg_resources, which 82.0.0 removed.
-pip3 install --upgrade --no-cache-dir "setuptools>=69,<82" wheel
+# Install the largest dependencies first so they get their own layer. Pin
+# triton to the version that uv.lock resolves for the CUDA 12.8 build, otherwise
+# this installs a newer release that `uv sync` then replaces. Recheck it when
+# bumping KOHYA_VERSION.
+uv pip install --no-deps \
+    torch==2.11.0+cu128 \
+    triton==3.6.0 \
+    onnxruntime-gpu==1.26.0
 
-# Install torch and xformers
-pip3 install --no-cache-dir torch==${KOHYA_TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
-pip3 install --no-cache-dir xformers==${KOHYA_XFORMERS_VERSION} --index-url ${INDEX_URL}
+uv sync --frozen --no-dev --no-install-project --no-editable
 
-# Install requirements and cleanup
-pip3 install -r requirements_runpod.txt
-pip3 install -r requirements.txt
-# Installed here rather than from requirements.txt so the requirements files
-# stay resolvable by Dependabot, which has no submodule checkout to install from.
-pip3 install -e ./sd-scripts
-pip3 cache purge
-deactivate
+# Drop the uv cache, it is not needed at runtime
+rm -rf /root/.cache/uv

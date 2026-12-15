@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.13.3"
+    default = "8.14.0"
 }
 
 variable "CU_VERSION" {
@@ -41,9 +41,10 @@ target "default" {
         BASE_IMAGE = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}"
         INDEX_URL = "https://download.pytorch.org/whl/cu${CU_VERSION}"
 
-        KOHYA_VERSION = "v26.0.0"
-        KOHYA_TORCH_VERSION = "2.7.1+cu${CU_VERSION}"
-        KOHYA_XFORMERS_VERSION = "0.0.31.post1"
+        # Kohya_ss v27 and later install through uv and pin torch and xformers in
+        # the repo's uv.lock, so they are no longer set here. See
+        # build/install_kohya.sh.
+        KOHYA_VERSION = "v28.1.0"
 
         INVOKEAI_VERSION = "7.0.0"
         INVOKEAI_TORCH_VERSION = "2.7.1+cu${CU_VERSION}"

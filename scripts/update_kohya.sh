@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 cd /workspace/kohya_ss
-source venv/bin/activate
+source /venvs/kohya_ss/bin/activate
 git checkout master
 git pull
-pip3 install -r requirements.txt
-pip3 install .
+git submodule update --init --recursive
+uv sync --no-dev --no-install-project --no-editable

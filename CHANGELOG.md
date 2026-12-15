@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.14.0] - 2026-12-15
+
+### Updated
+
+- Bump Kohya_ss to version v28.1.0
+- Kohya_ss now installs with uv from the repo's `pyproject.toml` and `uv.lock`
+  into a Python 3.11 venv at `/venvs/kohya_ss`, with torch 2.11.0 and xformers
+  0.0.35. v27 removed the requirements files and only supports Python 3.11, so
+  the venv no longer uses the system Python 3.12 site-packages. This requires an
+  NVIDIA driver of R570 or newer. A1111, ComfyUI and InvokeAI stay on torch
+  2.7.1.
+- Kohya_ss v28 opens the new GUI by default. Run `gui.sh --classic` for the
+  previous interface.
+
+### Fixed
+
+- Create a default Kohya_ss `config.toml` with
+  `logging_dir = "/workspace/logs"` so that the Start Tensorboard button in the
+  GUI and the TensorBoard on port 6006 both find the training logs.
+- Keep the Kohya_ss GUI's own TensorBoard on `127.0.0.1` so it does not open a
+  second public listener next to the image's TensorBoard.
+
 ## [8.13.3] - 2026-12-15
 
 ### Updated

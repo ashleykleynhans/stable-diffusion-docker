@@ -155,6 +155,18 @@ else
     echo "SYNC: Existing version is newer than the template version, not syncing!"
 fi
 
+# Kohya_ss reads ./config.toml for its GUI defaults. Without one the Logging
+# directory is empty, so TensorBoard refuses to start from the GUI and training
+# logs miss the TensorBoard that start_tensorboard.sh runs on port 6066. Create
+# it once, and never overwrite a config the user already has.
+KOHYA_CONFIG="/workspace/kohya_ss/config.toml"
+if [[ -d /workspace/kohya_ss && ! -f "${KOHYA_CONFIG}" ]]; then
+    cat << EOF > "${KOHYA_CONFIG}"
+[folders]
+logging_dir = "/workspace/logs"
+EOF
+fi
+
 # Add VENV_PATH to webui-user.sh
 sed -i "s|venv_dir=VENV_PATH|venv_dir=\"${VENV_PATH}\"|" /workspace/stable-diffusion-webui/webui-user.sh
 
