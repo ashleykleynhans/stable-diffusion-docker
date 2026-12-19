@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.15.2"
+    default = "8.15.3"
 }
 
 variable "CU_VERSION" {
@@ -46,7 +46,7 @@ target "default" {
         # build/install_kohya.sh.
         KOHYA_VERSION = "v28.1.0"
 
-        INVOKEAI_VERSION = "7.0.0"
+        INVOKEAI_VERSION = "7.0.1"
         INVOKEAI_TORCH_VERSION = "2.11.0+cu${CU_VERSION}"
 
         COMFYUI_VERSION = "v0.49.0"
