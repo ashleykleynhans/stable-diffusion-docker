@@ -178,6 +178,7 @@ You can obviously substitute the image name and tag with your own.
 | DISABLE_AUTOLAUNCH   | Disable Web UIs from launching automatically     | (not set)              |
 | DISABLE_SYNC         | Disable syncing if using a RunPod network volume | (not set)              |
 | ENABLE_TENSORBOARD   | Enables Tensorboard on port 6006                 | enabled                |
+| A1111_EXTRA_ARGS     | Extra command line arguments for A1111           | (not set)              |
 
 ## Logs
 

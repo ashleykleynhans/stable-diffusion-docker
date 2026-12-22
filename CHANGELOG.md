@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.15.6] - 2026-12-22
+
+### Added
+
+- Allow extra A1111 command line arguments to be passed with the
+  `A1111_EXTRA_ARGS` environment variable. The value is appended to the default
+  arguments.
+
+### Updated
+
+- Build on A1111 base image `cu128-py312-1.10.1.post13`.
+
 ## [8.15.5] - 2026-12-22
 
 ### Added
