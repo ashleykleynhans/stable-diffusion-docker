@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.15.5] - 2026-12-22
+
+### Added
+
+- Include the LoRA Block Weight extension in the A1111 image, pinned to commit
+  `d9a20b0`, so LoRA strengths can be set per U-Net block with the `lbw=`
+  prompt syntax.
+
+### Updated
+
+- Build on A1111 base image `cu128-py312-1.10.1.post12`.
+
 ## [8.15.4] - 2026-12-22
 
 ### Updated

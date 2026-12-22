@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.15.4"
+    default = "8.15.5"
 }
 
 variable "CU_VERSION" {
@@ -23,7 +23,7 @@ variable "BASE_IMAGE_REPOSITORY" {
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "cu128-py312-1.10.1.post11"
+    default = "cu128-py312-1.10.1.post12"
 }
 
 variable "PYTHON_VERSION" {
