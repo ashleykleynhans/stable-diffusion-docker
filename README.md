@@ -36,7 +36,7 @@ Now with SDXL support.
 * [CivitAI extension](https://github.com/civitai/sd_civitai_extension)
 * [CivitAI Browser+ extension](https://github.com/BlafKing/sd-civitai-browser-plus)
 * [Stable Diffusion Dynamic Thresholding (CFG Scale Fix) extension](https://github.com/mcmonkeyprojects/sd-dynamic-thresholding)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.1.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.0
 * [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.49.0
 * [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
 * [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.1

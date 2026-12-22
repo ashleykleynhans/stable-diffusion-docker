@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.15.3"
+    default = "8.15.4"
 }
 
 variable "CU_VERSION" {
@@ -44,7 +44,7 @@ target "default" {
         # Kohya_ss v27 and later install through uv and pin torch in the repo's
         # uv.lock, so torch is no longer set here. xformers is skipped in
         # build/install_kohya.sh.
-        KOHYA_VERSION = "v28.1.0"
+        KOHYA_VERSION = "v28.2.0"
 
         INVOKEAI_VERSION = "7.0.1"
         INVOKEAI_TORCH_VERSION = "2.11.0+cu${CU_VERSION}"
