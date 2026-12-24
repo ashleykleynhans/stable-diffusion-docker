@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "8.15.6"
+    default = "8.15.7"
 }
 
 variable "CU_VERSION" {
@@ -49,7 +49,7 @@ target "default" {
         INVOKEAI_VERSION = "7.0.1"
         INVOKEAI_TORCH_VERSION = "2.11.0+cu${CU_VERSION}"
 
-        COMFYUI_VERSION = "v0.49.0"
+        COMFYUI_VERSION = "v0.50.0"
         COMFYUI_TORCH_VERSION = "2.11.0+cu${CU_VERSION}"
 
         VENV_PATH = "/workspace/venvs/a1111"

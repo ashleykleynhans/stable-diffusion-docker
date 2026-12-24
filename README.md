@@ -39,7 +39,7 @@ Now with SDXL support.
 * [LoRA Block Weight extension](
   https://github.com/hako-mikan/sd-webui-lora-block-weight) d9a20b0
 * [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.0
-* [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.49.0
+* [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.50.0
 * [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
 * [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.1
 * [inswapper_128.onnx](
