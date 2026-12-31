@@ -41,7 +41,7 @@ Now with SDXL support.
 * [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.0
 * [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.50.0
 * [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
-* [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.1
+* [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.2
 * [inswapper_128.onnx](
   https://github.com/facefusion/facefusion-assets/releases/download/models/inswapper_128.onnx)
 * [runpodctl](https://github.com/runpod/runpodctl)
