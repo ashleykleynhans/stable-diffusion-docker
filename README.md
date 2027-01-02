@@ -38,7 +38,7 @@ Now with SDXL support.
 * [Stable Diffusion Dynamic Thresholding (CFG Scale Fix) extension](https://github.com/mcmonkeyprojects/sd-dynamic-thresholding)
 * [LoRA Block Weight extension](
   https://github.com/hako-mikan/sd-webui-lora-block-weight) d9a20b0
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.1
 * [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.50.0
 * [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
 * [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.2

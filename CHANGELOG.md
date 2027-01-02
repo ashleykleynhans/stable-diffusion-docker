@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.15.9] - 2027-01-02
+
+### Updated
+
+- Bump Kohya_ss to version v28.2.1
+
 ## [8.15.8] - 2026-12-31
 
 ### Updated
